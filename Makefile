@@ -18,20 +18,22 @@ DEPS=
 all: myPtpApp libSvPtp.a
 
 %.o: %.c $(DEPS)
-        $(CC) -c  $< -o $@
+	$(CC) -c  $< -o $@
 
 myApp.o : myApp.c
-        $(CC) -c myApp.c -o myApp.o
+	$(CC) -c myApp.c -o myApp.o
 
 SV_Ptp.o : SV_Ptp.c
-        $(CC) -c SV_Ptp.c -o SV_Ptp.o
+	$(CC) -c SV_Ptp.c -o SV_Ptp.o
 
 libSvPtp.a : SV_Ptp.o
-        @echo "\033[0;33m Generating $@ from:\033[0m" $<
-        ar rcs libSvPtp.a $(PTP4L) $(SECURITY) $(TRANSP) $(FILTERS) $(SERVOS) $(PMC) $(PTP4L) SV_Ptp.o
-        @echo "\033[0;32m [OK] $@ \033[0m"
+	@echo "\033[0;33m Generating $@ from:\033[0m" $<
+	ar rcs libSvPtp.a $(PTP4L) $(SECURITY) $(TRANSP) $(FILTERS) $(SERVOS) $(PMC) $(PTP4L) SV_Ptp.o
+	@echo "\033[0;32m [OK] $@ \033[0m"
 #       @echo "\033[0;32m [OK] \033[0m       \033[0;33m Compiling:\033[0m" $<
 
 
 myPtpApp : $(OBJ) $(OBJ1) $(SECURITY) $(TRANSP) $(FILTERS) $(SERVOS) $(PMC) $(PTP4L)
-        $(CC) -o $@ $^ $(LIBS)
+	$(CC) -o $@ $^ $(LIBS)
+
+ 
